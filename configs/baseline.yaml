@@ -1,0 +1,6 @@
+# Cell (no context, no skip): deepest features -> lightweight head -> bilinear upsampling
+_base_: base.yaml
+name: baseline
+model:
+  use_context: false
+  use_skip: false

@@ -1,0 +1,6 @@
+# Cell (context + skip): context module first, then skip decoder
+_base_: base.yaml
+name: combined
+model:
+  use_context: true
+  use_skip: true

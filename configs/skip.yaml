@@ -1,0 +1,6 @@
+# Cell (skip only): U-Net-style fusion of stride-4 / stride-2 encoder features
+_base_: base.yaml
+name: skip
+model:
+  use_context: false
+  use_skip: true

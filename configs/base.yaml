@@ -1,0 +1,67 @@
+# Shared recipe for ALL four ablation cells. The cell configs only flip
+# model.use_context / model.use_skip — do not change anything else per-cell,
+# otherwise the ablation is no longer controlled.
+
+seed: 0
+output_root: runs
+
+data:
+  root: data
+  train_split: train_aug        # SBD-augmented VOC train (10,582 images)
+  val_split: val                # official VOC 2012 val (1,449 images)
+  num_classes: 21
+  crop_size: 512                # 512/8 = 64x64 deep features == paper's front-end resolution
+  scale_range: [0.5, 2.0]
+  hflip: true
+  val_max_samples: null         # set e.g. 300 for faster periodic eval while debugging
+
+model:
+  pretrained: imagenet1k_v1     # ImageNet ResNet-50 (torchvision)
+  output_stride: 8              # dilated ResNet-50: layer3 dil 2, layer4 dil 4
+  proj_channels: 256            # 1x1 projection of layer4 (2048 -> 256), shared
+  head_channels: 256
+  head_dropout: 0.1
+  use_context: false
+  use_skip: false
+  context:                      # component (i): Yu & Koltun context module (dilation schedule of Table 1)
+    dilations: auto             # auto -> [1,1,2,4,8,16,1] for 64x64 features; or give a list
+    # Adapted form, chosen by 1k-iter pilot runs (2026-11-29, see README "Design notes"):
+    # the paper's plain identity-init stack without normalisation reached 9.9% mIoU vs 41.0% for
+    # the baseline on our 256-ch features (and NaN inside `combined`). Residual form keeps the
+    # paper's "identity at init" (Eq. 4) via a zero-init last layer: 49.0%.
+    residual: true              # y = x + g(x); false = the paper's plain stack
+    init: kaiming               # inner convs; "identity" = Eq. (4) (use with residual: false)
+    norm: bn                    # "none" = paper
+  skip:                         # component (ii): U-Net-style skip decoder
+    levels: [layer1, stem]      # stride-4 then stride-2 encoder features
+    reduced: [48, 32]           # 1x1 reduction of each skip feature
+    channels: [256, 128]        # fused channels per decoder stage
+
+optim:
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  power: 0.9                    # poly schedule
+  warmup_iters: 0
+  lr_mult:                      # per-module LR multipliers (identical for every cell)
+    backbone: 1.0               # one LR for everything (as in mmsegmentation): with x10 on new
+    proj: 1.0                   # layers the skip decoder stalled (combined 6.2% vs 35.5% at 500 it)
+    decoder: 1.0
+    head: 1.0
+    context: 1.0
+
+train:
+  iters: 30000
+  batch_size: 4                 # x accum 2 = effective batch 8. Batch 8 peaks at 6.8 GB for `combined`,
+  accum_steps: 2                # which spills past 8 GB VRAM under WSL after eval (~5x slowdown)
+  amp: fp16                     # fp16 | bf16 | none
+  grad_clip: null
+  num_workers: 4
+  log_interval: 50
+  eval_interval: 5000
+
+eval:
+  flip: false
+  trimap_widths: [2, 4, 8, 16, 32]
+  bf_tolerances: [2, 5]
+  size_thresholds: [0.01, 0.10] # instance area / image area: small < 1% <= medium < 10% <= large

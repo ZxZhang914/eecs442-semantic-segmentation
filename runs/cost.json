@@ -1,0 +1,83 @@
+{
+  "baseline": {
+    "params_M": 24.628565,
+    "params_by_module_M": {
+      "backbone": 23.508032,
+      "proj": 0.5248,
+      "head": 0.595733
+    },
+    "added_params_M": 0.0,
+    "GMACs": 104.2546688,
+    "input": [
+      512,
+      512
+    ],
+    "latency_ms_none": 24.7857568359375,
+    "infer_peak_mem_MB_none": 253.44140625,
+    "latency_ms_fp16": 13.708011474609375,
+    "infer_peak_mem_MB_fp16": 227.92822265625,
+    "train_peak_mem_GB_fp16": 2.317042350769043
+  },
+  "context": {
+    "params_M": 28.826709,
+    "params_by_module_M": {
+      "backbone": 23.508032,
+      "proj": 0.5248,
+      "context": 4.198144,
+      "head": 0.595733
+    },
+    "added_params_M": 4.198144,
+    "GMACs": 121.434537984,
+    "input": [
+      512,
+      512
+    ],
+    "latency_ms_none": 28.06190185546875,
+    "infer_peak_mem_MB_none": 384.67822265625,
+    "latency_ms_fp16": 15.641395263671875,
+    "infer_peak_mem_MB_fp16": 362.91845703125,
+    "train_peak_mem_GB_fp16": 2.553248882293701
+  },
+  "skip": {
+    "params_M": 26.119157,
+    "params_by_module_M": {
+      "backbone": 23.508032,
+      "proj": 0.5248,
+      "decoder": 1.785504,
+      "head": 0.300821
+    },
+    "added_params_M": 1.785504,
+    "GMACs": 174.3781888,
+    "input": [
+      512,
+      512
+    ],
+    "latency_ms_none": 40.52779052734375,
+    "infer_peak_mem_MB_none": 587.296875,
+    "latency_ms_fp16": 22.687939453125,
+    "infer_peak_mem_MB_fp16": 531.69384765625,
+    "train_peak_mem_GB_fp16": 3.3816094398498535
+  },
+  "combined": {
+    "params_M": 30.317301,
+    "params_by_module_M": {
+      "backbone": 23.508032,
+      "proj": 0.5248,
+      "context": 4.198144,
+      "decoder": 1.785504,
+      "head": 0.300821
+    },
+    "added_params_M": 5.983648,
+    "GMACs": 191.558057984,
+    "input": [
+      512,
+      512
+    ],
+    "latency_ms_none": 43.76029296875,
+    "infer_peak_mem_MB_none": 597.76708984375,
+    "latency_ms_fp16": 24.546396484375,
+    "infer_peak_mem_MB_fp16": 553.46142578125,
+    "train_peak_mem_GB_fp16": 3.5112786293029785
+  },
+  "_device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

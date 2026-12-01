@@ -1,0 +1,6 @@
+# Cell (context only): Yu & Koltun dilated context module on projected deep features
+_base_: base.yaml
+name: context
+model:
+  use_context: true
+  use_skip: false

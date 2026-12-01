@@ -1,0 +1,72 @@
+seed: 2
+output_root: runs
+data:
+  root: data
+  train_split: train_aug
+  val_split: val
+  num_classes: 21
+  crop_size: 512
+  scale_range:
+  - 0.5
+  - 2.0
+  hflip: true
+  val_max_samples: null
+model:
+  pretrained: imagenet1k_v1
+  output_stride: 8
+  proj_channels: 256
+  head_channels: 256
+  head_dropout: 0.1
+  use_context: false
+  use_skip: true
+  context:
+    dilations: auto
+    residual: true
+    init: kaiming
+    norm: bn
+  skip:
+    levels:
+    - layer1
+    - stem
+    reduced:
+    - 48
+    - 32
+    channels:
+    - 256
+    - 128
+optim:
+  lr: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  power: 0.9
+  warmup_iters: 0
+  lr_mult:
+    backbone: 1.0
+    proj: 1.0
+    decoder: 1.0
+    head: 1.0
+    context: 1.0
+train:
+  iters: 30000
+  batch_size: 4
+  accum_steps: 2
+  amp: fp16
+  grad_clip: null
+  num_workers: 6
+  log_interval: 50
+  eval_interval: 5000
+eval:
+  flip: false
+  trimap_widths:
+  - 2
+  - 4
+  - 8
+  - 16
+  - 32
+  bf_tolerances:
+  - 2
+  - 5
+  size_thresholds:
+  - 0.01
+  - 0.1
+name: skip

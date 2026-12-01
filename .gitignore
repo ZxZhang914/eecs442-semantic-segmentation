@@ -1,0 +1,22 @@
+# dataset — anchored to the top level: a bare "data/" would also ignore the code package segab/data/
+/data/
+/runs_debug/
+/logs/
+# runs/<cell>/ results ARE committed (metrics.json, instances.csv, logs, configs) so teammates can
+# aggregate / write the report after `git pull`. Not committed: checkpoints (too large) and the
+# 1449 prediction PNGs per run (~70 MB in total; only needed to regenerate report/figures/qualitative.pdf).
+*.pt
+runs/*/preds/
+# course PDFs (paper, guideline, proposal) and personal notes
+/*.pdf
+note.txt
+nohup.out
+*.log
+__pycache__/
+*.pyc
+report/*.aux
+report/*.log
+report/*.bbl
+report/*.blg
+report/*.out
+report/*.pdf
