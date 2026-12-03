@@ -1,0 +1,34 @@
+{
+  "run": "runs/context_d1_seed2",
+  "ckpt": "last.pt",
+  "n_images": 300,
+  "recal_iters": 200,
+  "ckpt_iter": 30000,
+  "as_trained": {
+    "train_mIoU": 40.95,
+    "val_mIoU": 39.22,
+    "bn_layers_changed": 0
+  },
+  "recal_context": {
+    "train_mIoU": 44.12,
+    "val_mIoU": 38.56,
+    "bn_layers_recalibrated": 7
+  },
+  "recal_all": {
+    "train_mIoU": 47.11,
+    "val_mIoU": 41.15,
+    "bn_layers_recalibrated": 62
+  },
+  "seconds": 38.4,
+  "batchstats_context": {
+    "train_mIoU": 78.07,
+    "val_mIoU": 67.72,
+    "bn_layers_changed": 7
+  },
+  "batchstats_all": {
+    "train_mIoU": 53.16,
+    "val_mIoU": 43.75,
+    "bn_layers_changed": 62
+  },
+  "seconds_last_call": 24.3
+}
