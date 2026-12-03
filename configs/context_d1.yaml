@@ -1,0 +1,9 @@
+# Control for the context cell: identical module (7 layers, residual + BN, same params),
+# but every dilation = 1, so the receptive field is 15x15 instead of 67x67.
+_base_: base.yaml
+name: context_d1
+model:
+  use_context: true
+  use_skip: false
+  context:
+    dilations: [1, 1, 1, 1, 1, 1, 1]
